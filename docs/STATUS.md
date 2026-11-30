@@ -100,10 +100,12 @@ Pipeline suivi à chaque version : plan → **confront-codex (consensus)** →
 développement → **re-revue Codex du code** → déploiement (git, release GitHub,
 SVN wp.org).
 
-État qualité (2026-11-11, v1.2.3) : `php -l` propre ; **129/129 tests** sous PHP 7.4,
-8.3 et 8.5 (`php tests/run-tests.php`, à la racine du dépôt, hors dossier plugin) ;
-**Plugin Check 2.2.0 : « No errors found »** sur WP 7.1.4 et 7.2 bêta 5 ; scénario
-navigateur de 28 étapes réussi sur les deux (`tests/e2e/`). Historique de la 1.2.2 ci-dessous.
+État qualité (2026-11-30, v1.2.3 ; code inchangé depuis, seul le readme a bougé le
+2026-11-17) : **129/129 tests** sous PHP 7.4, 8.3, 8.4 et 8.5 (`php tests/run-tests.php`,
+à la racine du dépôt, hors dossier plugin) ; **Plugin Check 2.2.0 : « No errors found »**
+sur WP 7.1.5 et 7.2 RC3 ; scénario navigateur de 28 étapes réussi sur les deux
+(`tests/e2e/`), avec Elementor 4.4.2, Elementor Pro 4.4.1 et WooCommerce 11.3.1.
+`php -l` propre au 2026-11-11. Historique de la 1.2.2 ci-dessous.
 Vérifié à l'exécution le 2026-08-13 sur **WordPress 7.1-RC3** avec Elementor Pro
 4.2.1 et WooCommerce 11.0.1, site en français : champ Turnstile par formulaire,
 4 formulaires WooCommerce (dont une commande réellement passée), message par
@@ -184,8 +186,9 @@ captcha-field-for-turnstile/
    7.1.4 (et 7.2 bêta 5).
 2. ~~Passer « Tested up to » à 7.2~~ : fait le 2026-11-17 sur la RC1 (scénario
    28/28, Elementor et Elementor Pro 4.4.1), SVN rév. 3807781. Bilan dans
-   `tasks/todo.md`. Reste : rejouer le scénario sur la 7.2 finale (prévue le
-   2026-12-08).
+   `tasks/todo.md`. Revérifié le 2026-11-30 sur la RC3 (28/28). Reste : rejouer
+   le scénario sur la 7.2 finale (prévue le 2026-12-08), avec l'archive Elementor
+   Pro à jour qu'Alexandre fournira après la sortie.
 3. (piste) Couvrir le **Checkout Block** de WooCommerce (la page de commande en
    blocs Gutenberg), aujourd'hui hors périmètre — seule la page à l'ancienne
    (shortcode) est protégée.
