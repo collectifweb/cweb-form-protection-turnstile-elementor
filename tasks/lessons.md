@@ -106,7 +106,7 @@ sur l'hôte ne sert à rien : les réponses partent aussi dans le tunnel.
 
 **Règle.** Vérifier d'abord `ip route get 172.17.0.2` : si la réponse nomme `tailscale0`,
 demander à Alexandre d'ajouter `sudo ip rule add to 172.16.0.0/12 lookup main priority 2500`
-(effacée au redémarrage). Mullvad reste actif pour le reste. Vérifié le 30 novembre : site
+(effacée au redémarrage ; le 30 novembre, elle avait déjà disparu une heure plus tard, sans redémarrage ni retrait connu : relire `ip rule` avant chaque essai). Mullvad reste actif pour le reste. Vérifié le 30 novembre : site
 joignable, images construites, WordPress joint Cloudflare. Pour la retirer :
 `sudo ip rule del to 172.16.0.0/12 lookup main priority 2500`.
 

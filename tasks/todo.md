@@ -159,7 +159,7 @@ en local, préparer une version seulement si elle est utile, supprimer les sites
 - Incident d'environnement : le nœud de sortie Mullvad de Tailscale coupait tout le trafic entre
   le poste et les conteneurs Docker (piège noté dans `lessons.md`). Alexandre a ajouté la règle
   de routage. Mon premier script de montage a copié `tests/e2e/setup.php` dans `/tmp` d'un
-  conteneur arrêté d'un autre projet (`wp-env-siteweb-9d5bbd42-cli-1`) ; rien n'y a été exécuté.
+  conteneur arrêté d'un autre projet (`wp-env-siteweb-9d5bbd42-cli-1`) ; rien n'y a été exécuté. Retiré à 11 h 50 avec l'accord d'Alexandre (conteneur démarré, fichier supprimé, conteneur arrêté).
 - Sites d'essai supprimés (`wp-env destroy`) : plus aucun conteneur, image, volume, réseau ni
   dossier `cwebts` dans Docker et `~/.wp-env`.
 
