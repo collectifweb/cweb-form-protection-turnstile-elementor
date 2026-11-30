@@ -164,6 +164,6 @@ en local, préparer une version seulement si elle est utile, supprimer les sites
   dossier `cwebts` dans Docker et `~/.wp-env`.
 
 Prochain rendez-vous : la sortie de la 7.2 (prévue le 8 décembre) : rejouer le scénario sur la
-version finale, sans changement de readme prévu. Puis la fin décembre. Toujours ouverts (voir
+version finale, sans changement de readme prévu. Alexandre fournira l'archive Elementor Pro à jour après la sortie de la 7.2 (dit le 30 novembre) : la lui demander ce jour-là s'il ne l'a pas déposée dans `~/Téléchargements/`. Puis la fin décembre. Toujours ouverts (voir
 `docs/STATUS.md`, « Limites connues ») : formulaire inséré par AJAX sur une page sans widget,
 caches de pages ou CDN.
