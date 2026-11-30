@@ -95,3 +95,28 @@ si c'est l'outil ou le code qui a changé.
   le champ (Tab) et attendre avant de cliquer.
 - Codex : `-m gpt-5.5` est refusé avec le compte ChatGPT ; ne pas passer `-m`,
   le modèle configuré dans `~/.codex/config.toml` est pris.
+
+## Tailscale avec nœud de sortie : Docker coupé du poste (2026-11-30)
+
+**Piège.** Avec un nœud de sortie (Mullvad) actif, Tailscale envoie tout le trafic dans sa
+table 52 (`default dev tailscale0`), y compris celui destiné aux réseaux Docker (172.16/12).
+Résultat : `http://localhost:<port>` d'un site wp-env ne répond pas, la construction des images
+échoue (`apk update` : « DNS: transient error ») et WordPress ne joint plus Cloudflare. Un relais
+sur l'hôte ne sert à rien : les réponses partent aussi dans le tunnel.
+
+**Règle.** Vérifier d'abord `ip route get 172.17.0.2` : si la réponse nomme `tailscale0`,
+demander à Alexandre d'ajouter `sudo ip rule add to 172.16.0.0/12 lookup main priority 2500`
+(effacée au redémarrage). Mullvad reste actif pour le reste. Vérifié le 30 novembre : site
+joignable, images construites, WordPress joint Cloudflare. Pour la retirer :
+`sudo ip rule del to 172.16.0.0/12 lookup main priority 2500`.
+
+## Scripts de montage : jamais de repli sur « le premier conteneur venu » (2026-11-30)
+
+**Piège.** `wp-env install-path` ne renvoie rien avec wp-env 11.15. Mon script tombait alors sur
+un repli (`docker ps -a | grep cli | head -1`) et a copié `setup.php` dans le conteneur d'un autre
+projet. Autre piège du même jour : `pkill -f 'motif'` tue aussi le shell dont la ligne de commande
+contient ce motif, et la suite de la commande ne s'exécute pas.
+
+**Règle.** Le dossier d'un environnement se trouve par son nom (`~/.wp-env/wp-env-<dossier>-*`),
+et le script s'arrête net s'il ne le trouve pas. Le conteneur se nomme `<env>-cli-1`, sans
+recherche approximative. Arrêter un processus par son numéro, pas par `pkill -f`.

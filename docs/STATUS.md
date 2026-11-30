@@ -1,6 +1,6 @@
 # STATUS — CWeb Form Protection with Turnstile for Elementor Forms (handoff / reprise après compaction)
 
-> Dernière mise à jour : 2026-11-17 (WordPress 7.2 RC1 : scénario 28/28, « Tested up to: 7.2 » en ligne). Le plugin vit dans
+> Dernière mise à jour : 2026-11-30 (rendez-vous de fin novembre : WordPress 7.1.5 et 7.2 RC3, scénario 28/28 sur les deux, pas de nouvelle version ; détail dans `tasks/todo.md`). Le plugin vit dans
 > `cweb-form-protection-turnstile-elementor/` ; les tests dans `tests/` (racine repo,
 > hors plugin) ; la doc + assets dans `docs/`.
 

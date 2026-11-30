@@ -118,3 +118,52 @@ Bilan du 17 novembre (heure de Toronto) :
 
 Prochain rendez-vous : fin novembre (rendez-vous mensuel), puis la sortie de la 7.2 prévue
 le 8 décembre. Rejouer le scénario sur la version finale ; aucun changement de readme prévu.
+
+# Rendez-vous de fin de mois — 30 novembre 2026
+
+Consigne du Chef : vérifier WordPress et Elementor du jour, la compatibilité, l'assurance qualité
+en local, préparer une version seulement si elle est utile, supprimer les sites d'essai à la fin.
+
+## Plan
+
+- [x] Relever les versions du jour
+- [x] Tests unitaires sous PHP 7.4, 8.3, 8.4 et 8.5
+- [x] Lire les différences du cœur 7.1.4 → 7.1.5 et 7.2 RC1 → RC3
+- [x] Scénario de 28 étapes sur 7.1.5 (PHP 8.3) et 7.2 RC3 (PHP 8.5), Plugin Check, `debug.log`
+- [x] Forum d'aide WordPress.org
+- [x] Décider s'il faut une version : non (ci-dessous)
+- [x] Supprimer les sites d'essai
+
+## Bilan (heure de Toronto)
+
+- Versions relevées à 10 h 45 : WordPress stable 7.1.5 (annoncée le 18 novembre) ; 7.2 RC3
+  (annoncée le 24 novembre, pas de RC4 en ligne, sortie prévue le 8 décembre) ; Elementor 4.4.2
+  (24 novembre) ; WooCommerce 11.3.1 ; Plugin Check 2.2.0. Elementor Pro testé : 4.4.1, la plus
+  récente sur le poste. La page du journal d'Elementor Pro charge sa liste par script : je n'ai
+  pas pu savoir si une Pro plus récente existe.
+- Tests unitaires : 129/129 sous PHP 7.4, 8.3, 8.4 et 8.5.
+- Cœur : 7.1.4 → 7.1.5 = 28 fichiers (correctifs : droits sur les commentaires, codes courts, XML-RPC,
+  requêtes) ; RC1 → RC3 = 88 fichiers. Aucun crochet utilisé par l'extension ne change. La RC3
+  ajoute à la réponse rapide aux commentaires de l'administration (`replyto-comment`) un refus
+  des types `note` et `reaction`, avant `wp_new_comment` : l'étape du scénario qui couvre cette
+  réponse passe.
+- Scénario 28/28 sur 7.1.5 (PHP 8.3) et sur 7.2 RC3 (PHP 8.5.13), avec Elementor 4.4.2,
+  Elementor Pro 4.4.1 et WooCommerce 11.3.1. Erreurs de console : avertissements React de
+  l'application d'Elementor et une coupure réseau passagère du navigateur, aucune de l'extension.
+- Plugin Check 2.2.0 : « No errors found » sur les deux sites. `debug.log` : aucune ligne de
+  l'extension (un avis de traduction de WooCommerce, une dépréciation PHP 8.5 d'Elementor Pro,
+  des dépréciations de WP-CLI).
+- Forum d'aide : aucun fil. L'API WordPress.org annonce 300 installations actives.
+- **Pas de nouvelle version** : rien à corriger, « Tested up to: 7.2 » est en ligne depuis le
+  17 novembre.
+- Incident d'environnement : le nœud de sortie Mullvad de Tailscale coupait tout le trafic entre
+  le poste et les conteneurs Docker (piège noté dans `lessons.md`). Alexandre a ajouté la règle
+  de routage. Mon premier script de montage a copié `tests/e2e/setup.php` dans `/tmp` d'un
+  conteneur arrêté d'un autre projet (`wp-env-siteweb-9d5bbd42-cli-1`) ; rien n'y a été exécuté.
+- Sites d'essai supprimés (`wp-env destroy`) : plus aucun conteneur, image, volume, réseau ni
+  dossier `cwebts` dans Docker et `~/.wp-env`.
+
+Prochain rendez-vous : la sortie de la 7.2 (prévue le 8 décembre) : rejouer le scénario sur la
+version finale, sans changement de readme prévu. Puis la fin décembre. Toujours ouverts (voir
+`docs/STATUS.md`, « Limites connues ») : formulaire inséré par AJAX sur une page sans widget,
+caches de pages ou CDN.
